@@ -1,0 +1,55 @@
+package com.example.atv_pontuada.controller;
+
+import com.example.atv_pontuada.model.EntregadorModel;
+import com.example.atv_pontuada.model.ProdutoModel;
+import com.example.atv_pontuada.service.EntregadorService;
+import com.example.atv_pontuada.service.ProdutoService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/produtos")
+public class ProdutoController {
+
+    @Autowired
+    private ProdutoService service;
+
+    @GetMapping
+    public List<ProdutoModel> listar(){
+        return service.listar();
+    }
+
+    @PostMapping
+    public ResponseEntity<Map<String, String>> save(@RequestBody ProdutoModel model){
+        service.salvar(model);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(Map.of("Mensagem:", "Produto salvo com sucesso!"));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Map<String, Object>>atualizar(
+            @PathVariable Long id,
+            @RequestBody ProdutoModel model){
+        service.atualizar(id, model);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(Map.of("Mensagem: ","Produto atualizado com sucesso!"));
+    }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Map<String, Object>>excluir(@PathVariable Long id){
+        service.excluir(id);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(Map.of("Mensagem: ", "Produto deletado com sucesso!"));
+    }
+}
