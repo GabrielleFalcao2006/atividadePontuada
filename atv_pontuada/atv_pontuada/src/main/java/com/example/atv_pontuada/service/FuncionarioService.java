@@ -22,14 +22,14 @@ public class FuncionarioService {
 
     public FuncionarioModel salvar(FuncionarioModel model){
         if(repository.findByEmail(model.getEmail()).isPresent()){
-            throw new RuntimeException("Cliente já cadastrado!");
+            throw new RuntimeException("Funcionário já cadastrado!");
         }
         return repository.save(model);
     }
 
     public FuncionarioModel atualizar(Long id,FuncionarioModel model){
         if(!repository.existsById(id)){
-            throw new IllegalArgumentException("Cliente não encontrado!");
+            throw new IllegalArgumentException("Funcinário não encontrado!");
         }
         model.setId(id);
         return repository.save(model);
@@ -37,7 +37,7 @@ public class FuncionarioService {
 
     public void excluir(Long id){
         if(!repository.existsById(id)){
-            throw new IllegalArgumentException("Cliente não encontrado");
+            throw new IllegalArgumentException("Funcionário não encontrado");
         }
         repository.deleteById(id);
     }

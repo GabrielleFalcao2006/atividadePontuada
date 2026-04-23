@@ -36,7 +36,7 @@ public class EntregadorService {
 
     public void excluir(Long id){
         if(!repository.existsById(id)){
-            throw new IllegalArgumentException("Cliente não encontrado");
+            throw new IllegalArgumentException("Entregador não encontrado");
         }
         repository.deleteById(id);
     }

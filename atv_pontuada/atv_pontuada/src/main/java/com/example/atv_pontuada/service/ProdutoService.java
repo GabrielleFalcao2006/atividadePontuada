@@ -22,14 +22,14 @@ public class ProdutoService {
 
     public ProdutoModel salvar(ProdutoModel model){
         if(repository.findByLote(model.getLote()).isPresent()){
-            throw new RuntimeException("Cliente já cadastrado!");
+            throw new RuntimeException("Produto já cadastrado!");
         }
         return repository.save(model);
     }
 
     public ProdutoModel atualizar(Long id,ProdutoModel model){
         if(!repository.existsById(id)){
-            throw new IllegalArgumentException("Cliente não encontrado!");
+            throw new IllegalArgumentException("Produto não encontrado!");
         }
         model.setId(id);
         return repository.save(model);
@@ -37,7 +37,7 @@ public class ProdutoService {
 
     public void excluir(Long id){
         if(!repository.existsById(id)){
-            throw new IllegalArgumentException("Cliente não encontrado");
+            throw new IllegalArgumentException("Produto não encontrado");
         }
         repository.deleteById(id);
     }
